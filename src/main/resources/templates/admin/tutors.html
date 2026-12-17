@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Tutors')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav('ADMIN')}"></nav>
+<main>
+  <div th:replace="~{fragments :: alerts}"></div>
+  <h1>Tutors</h1>
+  <div class="card">
+    <h2>Add tutor</h2>
+    <form th:action="@{/admin/tutors}" method="post" class="form-grid">
+      <div><label>Full name</label><input name="name" required></div>
+      <div><label>Email (login)</label><input type="email" name="email" required></div>
+      <div><label>Password</label><input name="password" required></div>
+      <div><label>Phone</label><input name="phone"></div>
+      <div><label>Subject</label><input name="subject"></div>
+      <div><label>Qualification</label><input name="qualification"></div>
+      <div><button class="btn amber">Add tutor</button></div>
+    </form>
+  </div>
+  <div class="card"><h2>All tutors</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Name</th><th>Subject</th><th>Qualification</th><th>Phone</th><th>Batches</th><th></th></tr></thead>
+      <tbody>
+        <tr th:each="t : ${tutors}">
+          <td><b th:text="${t.name}">Name</b><br><span class="muted" th:text="${t.email}"></span></td>
+          <td th:text="${t.subject}"></td><td th:text="${t.qualification}"></td><td th:text="${t.phone}"></td>
+          <td><span class="pill" th:each="b : ${t.batches}" th:text="${b.name}"></span></td>
+          <td><form class="inline" th:action="@{/admin/tutors/{id}/delete(id=${t.id})}" method="post"><button class="btn danger sm" data-confirm="Delete this tutor?">Delete</button></form></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+</main>
+</body>
+</html>

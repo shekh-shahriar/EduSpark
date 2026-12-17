@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('My classes')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav('TUTOR')}"></nav>
+<main>
+  <div th:replace="~{fragments :: alerts}"></div>
+  <h1 th:text="'Welcome, ' + ${tutor.name}">Welcome</h1>
+  <div class="grid2">
+    <div class="card"><h2>My batches</h2>
+      <div th:each="b : ${batches}" style="margin-bottom:10px"><b th:text="${b.name}"></b> <span class="muted" th:text="${b.enrolled} + ' students'"></span></div>
+      <p class="muted" th:if="${#lists.isEmpty(batches)}">No batch is assigned to you yet.</p>
+      <a class="btn amber" th:href="@{/tutor/attendance}">Mark attendance</a>
+      <a class="btn" th:href="@{/tutor/results}">Enter marks</a>
+    </div>
+    <div class="card"><h2>My weekly classes</h2>
+      <table><tbody><tr th:each="s : ${schedules}">
+        <td><b th:text="${s.day}"></b></td><td th:text="${s.startTime} + ' - ' + ${s.endTime}"></td>
+        <td th:text="${s.batch.name}"></td><td th:text="${s.room}"></td>
+      </tr></tbody></table>
+      <p class="muted" th:if="${#lists.isEmpty(schedules)}">No classes scheduled yet.</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

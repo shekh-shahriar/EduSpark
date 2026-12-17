@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav('ADMIN')}"></nav>
+<main>
+  <div th:replace="~{fragments :: alerts}"></div>
+  <h1>Institute dashboard</h1>
+  <div class="cards">
+    <div class="card stat"><b th:text="${studentCount}">0</b><small>Students</small></div>
+    <div class="card stat"><b th:text="${tutorCount}">0</b><small>Tutors</small></div>
+    <div class="card stat"><b th:text="${batchCount}">0</b><small>Running batches</small></div>
+    <div class="card stat"><b th:text="'৳ ' + ${#numbers.formatDecimal(collected,0,'COMMA',0,'POINT')}">0</b><small>Fees collected</small></div>
+    <div class="card stat"><b class="neg" th:text="'৳ ' + ${#numbers.formatDecimal(totalDue,0,'COMMA',0,'POINT')}">0</b><small>Total dues</small></div>
+    <div class="card stat"><b th:text="${#numbers.formatDecimal(attendance,1,1)} + '%'">0%</b><small>Overall attendance</small></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h2>Fee collection, last 6 months</h2>
+      <div class="chart">
+        <div class="col" th:each="mc : ${months}">
+          <em th:text="${#numbers.formatDecimal(mc.amount(),0,'COMMA',0,'POINT')}">0</em>
+          <i th:style="'height:' + ${mc.percent()} + '%'"></i>
+          <small th:text="${mc.label()}">Jan</small>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Batches at a glance</h2>
+      <div th:each="b : ${batches}" style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between">
+          <span><b th:text="${b.name}">Batch</b> <span class="muted" th:text="${b.tutor != null} ? ${b.tutor.name} : 'no tutor'"></span></span>
+          <span class="muted" th:text="${b.enrolled} + '/' + ${b.capacity}">0/0</span>
+        </div>
+        <div class="bar" th:classappend="${b.full} ? 'full'"><span th:style="'width:' + ${b.capacity == 0 ? 0 : b.enrolled * 100 / b.capacity} + '%'"></span></div>
+      </div>
+      <p class="muted" th:if="${#lists.isEmpty(batches)}">No batches yet. Create one under Batches.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Latest notices</h2>
+    <div th:each="n : ${notices}" style="margin-bottom:8px"><b th:text="${n.title}">Title</b> <span class="muted" th:text="${#temporals.format(n.postedOn,'dd MMM yyyy')}"></span><br><span th:text="${n.message}"></span></div>
+    <p class="muted" th:if="${#lists.isEmpty(notices)}">No notices yet.</p>
+  </div>
+</main>
+</body>
+</html>

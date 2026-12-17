@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' | EduSpark'">EduSpark</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<nav th:fragment="nav(role)" class="topbar">
+  <a class="brand" th:href="@{/}">EduSpark</a>
+  <div class="links" th:switch="${role}">
+    <th:block th:case="'ADMIN'">
+      <a th:href="@{/admin/dashboard}">Dashboard</a><a th:href="@{/admin/students}">Students</a>
+      <a th:href="@{/admin/tutors}">Tutors</a><a th:href="@{/admin/courses}">Courses</a>
+      <a th:href="@{/admin/batches}">Batches</a><a th:href="@{/admin/schedules}">Routine</a>
+      <a th:href="@{/admin/payments}">Fees</a><a th:href="@{/admin/reports}">Reports</a>
+      <a th:href="@{/admin/notices}">Notices</a>
+    </th:block>
+    <th:block th:case="'TUTOR'">
+      <a th:href="@{/tutor/dashboard}">My classes</a><a th:href="@{/tutor/attendance}">Attendance</a>
+      <a th:href="@{/tutor/results}">Marks &amp; feedback</a>
+    </th:block>
+    <th:block th:case="'STUDENT'">
+      <a th:href="@{/student/dashboard}">My portal</a>
+    </th:block>
+  </div>
+  <div class="user"><span th:text="${session.userName}">User</span><a th:href="@{/account/password}">Password</a><a th:href="@{/logout}">Log out</a></div>
+</nav>
+<div th:fragment="alerts">
+  <div class="alert ok" th:if="${msg}" th:text="${msg}"></div>
+  <div class="alert err" th:if="${error}" th:text="${error}"></div>
+</div>
+</body>
+</html>

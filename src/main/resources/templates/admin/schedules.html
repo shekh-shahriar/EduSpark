@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Class routine')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav('ADMIN')}"></nav>
+<main>
+  <div th:replace="~{fragments :: alerts}"></div>
+  <h1>Class routine</h1>
+  <div class="grid2">
+    <div class="card">
+      <h2>Auto-schedule</h2>
+      <p class="muted">Finds the first day, time and room where the batch, its tutor and the room are all free.</p>
+      <form th:action="@{/admin/schedules/auto}" method="post" class="form-grid">
+        <div><label>Batch</label><select name="batchId" required><option th:each="b : ${batches}" th:value="${b.id}" th:text="${b.name}"></option></select></div>
+        <div><label>Class length (min)</label><input type="number" name="minutes" value="90" min="30" step="15"></div>
+        <div><button class="btn amber">Find a slot</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Add manually</h2>
+      <form th:action="@{/admin/schedules}" method="post" class="form-grid">
+        <div><label>Batch</label><select name="batchId" required><option th:each="b : ${batches}" th:value="${b.id}" th:text="${b.name}"></option></select></div>
+        <div><label>Day</label><select name="day"><option th:each="d : ${days}" th:value="${d}" th:text="${d}"></option></select></div>
+        <div><label>Start</label><input type="time" name="start" value="16:00" required></div>
+        <div><label>End</label><input type="time" name="end" value="17:30" required></div>
+        <div><label>Room</label><select name="room"><option th:each="r : ${rooms}" th:value="${r}" th:text="${r}"></option></select></div>
+        <div><button class="btn">Add class</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="card"><h2>Weekly routine</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Day</th><th>Time</th><th>Batch</th><th>Tutor</th><th>Room</th><th></th></tr></thead>
+      <tbody>
+        <tr th:each="s : ${schedules}">
+          <td><b th:text="${s.day}">SATURDAY</b></td>
+          <td th:text="${s.startTime} + ' - ' + ${s.endTime}"></td>
+          <td th:text="${s.batch.name}"></td>
+          <td th:text="${s.tutor != null} ? ${s.tutor.name} : '-'"></td>
+          <td th:text="${s.room}"></td>
+          <td><form class="inline" th:action="@{/admin/schedules/{id}/delete(id=${s.id})}" method="post"><button class="btn danger sm" data-confirm="Remove this class?">Remove</button></form></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+</main>
+</body>
+</html>

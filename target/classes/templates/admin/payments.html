@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Fees')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav('ADMIN')}"></nav>
+<main>
+  <div th:replace="~{fragments :: alerts}"></div>
+  <h1>Fees and payments</h1>
+  <div class="cards">
+    <div class="card stat"><b class="pos" th:text="'৳ ' + ${#numbers.formatDecimal(collected,0,'COMMA',0,'POINT')}">0</b><small>Collected</small></div>
+    <div class="card stat"><b class="neg" th:text="'৳ ' + ${#numbers.formatDecimal(totalDue,0,'COMMA',0,'POINT')}">0</b><small>Still due</small></div>
+  </div>
+  <div class="card">
+    <h2>Record a payment</h2>
+    <form th:action="@{/admin/payments}" method="post" class="form-grid">
+      <div><label>Student</label><select name="studentId" required><option th:each="s : ${students}" th:value="${s.id}" th:text="${s.name} + ' (' + ${s.rollNo} + ')'"></option></select></div>
+      <div><label>Amount (৳)</label><input type="number" name="amount" min="1" step="0.01" required></div>
+      <div><label>Method</label><select name="method"><option th:each="m : ${methods}" th:value="${m}" th:text="${m.label}"></option></select></div>
+      <div><label>Note</label><input name="note"></div>
+      <div><button class="btn amber">Record payment</button></div>
+    </form>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2>Dues</h2>
+        <form class="inline" th:action="@{/admin/payments/remind}" method="post"><button class="btn sm">Send due reminders (SMS + Email)</button></form></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Student</th><th>Fee</th><th>Paid</th><th>Due</th></tr></thead>
+        <tbody><tr th:each="d : ${dues}">
+          <td th:text="${d.student().name}">Name</td>
+          <td th:text="${#numbers.formatDecimal(d.totalFee(),0,'COMMA',0,'POINT')}"></td>
+          <td th:text="${#numbers.formatDecimal(d.paid(),0,'COMMA',0,'POINT')}"></td>
+          <td th:class="${d.due().signum() > 0} ? 'neg' : 'pos'" th:text="${#numbers.formatDecimal(d.due(),0,'COMMA',0,'POINT')}"></td>
+        </tr></tbody>
+      </table></div>
+    </div>
+    <div class="card"><h2>Recent payments</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Student</th><th>Amount</th><th>Method</th><th>Receipt</th></tr></thead>
+        <tbody><tr th:each="p : ${recent}">
+          <td th:text="${#temporals.format(p.paymentDate,'dd MMM yy')}"></td>
+          <td th:text="${p.student.name}"></td>
+          <td th:text="${#numbers.formatDecimal(p.amount,0,'COMMA',0,'POINT')}"></td>
+          <td th:text="${p.method.label}"></td>
+          <td class="muted" th:text="${p.receiptNo}"></td>
+        </tr></tbody>
+      </table></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

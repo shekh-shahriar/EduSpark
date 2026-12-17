@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Reports')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav('ADMIN')}"></nav>
+<main>
+  <div th:replace="~{fragments :: alerts}"></div>
+  <h1>Progress reports</h1>
+  <div class="card"><h2>Batch performance</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Batch</th><th>Tutor</th><th>Students</th><th>Avg attendance</th><th>Avg exam score</th></tr></thead>
+      <tbody><tr th:each="r : ${batchRows}">
+        <td><b th:text="${r.batchName()}"></b></td><td th:text="${r.tutorName()}"></td><td th:text="${r.students()}"></td>
+        <td><div class="bar"><span th:style="'width:' + ${r.avgAttendance()} + '%'"></span></div><small th:text="${#numbers.formatDecimal(r.avgAttendance(),1,1)} + '%'"></small></td>
+        <td><div class="bar"><span th:style="'width:' + ${r.avgScore()} + '%'"></span></div><small th:text="${#numbers.formatDecimal(r.avgScore(),1,1)} + '%'"></small></td>
+      </tr></tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>Student progress</h2><input style="max-width:240px" placeholder="Search..." data-filter="#progTable"></div>
+    <div class="table-wrap"><table id="progTable">
+      <thead><tr><th>Student</th><th>Batch</th><th>Classes</th><th>Attendance</th><th>Avg exam score</th></tr></thead>
+      <tbody><tr th:each="p : ${progress}">
+        <td th:text="${p.studentName()}"></td><td th:text="${p.batchName()}"></td>
+        <td th:text="${p.classesPresent()} + ' / ' + ${p.classesHeld()}"></td>
+        <td th:text="${#numbers.formatDecimal(p.attendancePercent(),1,1)} + '%'"></td>
+        <td th:text="${#numbers.formatDecimal(p.avgScorePercent(),1,1)} + '%'"></td>
+      </tr></tbody>
+    </table></div>
+  </div>
+</main>
+</body>
+</html>

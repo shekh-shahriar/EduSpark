@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('My portal')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav('STUDENT')}"></nav>
+<main>
+  <div th:replace="~{fragments :: alerts}"></div>
+  <h1 th:text="'Hello, ' + ${student.name}">Hello</h1>
+  <p class="muted"><span th:text="${student.rollNo}"></span> &middot; <span th:text="${student.batch != null} ? ${student.batch.name} : 'No batch assigned yet'"></span></p>
+  <div class="cards">
+    <div class="card stat"><b th:text="${#numbers.formatDecimal(progress.attendancePercent(),1,1)} + '%'">0%</b><small th:text="'Attendance (' + ${progress.classesPresent()} + '/' + ${progress.classesHeld()} + ' classes)'"></small></div>
+    <div class="card stat"><b th:text="${#numbers.formatDecimal(progress.avgScorePercent(),1,1)} + '%'">0%</b><small>Average exam score</small></div>
+    <div class="card stat"><b class="pos" th:text="'৳ ' + ${#numbers.formatDecimal(paid,0,'COMMA',0,'POINT')}">0</b><small>Paid</small></div>
+    <div class="card stat"><b th:class="${due.signum() > 0} ? 'neg' : 'pos'" th:text="'৳ ' + ${#numbers.formatDecimal(due,0,'COMMA',0,'POINT')}">0</b><small>Due</small></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>My class routine</h2>
+      <table><tbody><tr th:each="s : ${schedules}">
+        <td><b th:text="${s.day}"></b></td><td th:text="${s.startTime} + ' - ' + ${s.endTime}"></td>
+        <td th:text="${s.room}"></td><td class="muted" th:text="${s.tutor != null} ? ${s.tutor.name} : ''"></td>
+      </tr></tbody></table>
+      <p class="muted" th:if="${#lists.isEmpty(schedules)}">No classes scheduled yet.</p>
+    </div>
+    <div class="card"><h2>Notices</h2>
+      <div th:each="n : ${notices}" style="margin-bottom:10px"><b th:text="${n.title}"></b> <span class="muted" th:text="${#temporals.format(n.postedOn,'dd MMM yyyy')}"></span><br><span th:text="${n.message}"></span></div>
+      <p class="muted" th:if="${#lists.isEmpty(notices)}">No notices.</p>
+    </div>
+  </div>
+  <div class="card"><h2>Exam results</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Exam</th><th>Marks</th><th>Grade</th><th>Tutor feedback</th></tr></thead>
+      <tbody><tr th:each="r : ${results}">
+        <td th:text="${#temporals.format(r.examDate,'dd MMM yy')}"></td><td th:text="${r.examName}"></td>
+        <td th:text="${r.marks} + ' / ' + ${r.totalMarks}"></td><td><span class="pill" th:text="${r.grade}"></span></td><td th:text="${r.feedback}"></td>
+      </tr></tbody>
+    </table></div>
+    <p class="muted" th:if="${#lists.isEmpty(results)}">No results yet.</p>
+  </div>
+  <div class="card"><h2>Payment history</h2>
+    <p>Total fee <b th:text="'৳ ' + ${#numbers.formatDecimal(fee,0,'COMMA',0,'POINT')}"></b></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Receipt</th></tr></thead>
+      <tbody><tr th:each="p : ${payments}">
+        <td th:text="${#temporals.format(p.paymentDate,'dd MMM yyyy')}"></td>
+        <td th:text="'৳ ' + ${#numbers.formatDecimal(p.amount,0,'COMMA',0,'POINT')}"></td>
+        <td th:text="${p.method.label}"></td><td class="muted" th:text="${p.receiptNo}"></td>
+      </tr></tbody>
+    </table></div>
+    <p class="muted" th:if="${#lists.isEmpty(payments)}">No payments yet.</p>
+  </div>
+</main>
+</body>
+</html>

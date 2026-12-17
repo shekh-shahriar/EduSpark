@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Log in')}"></head>
+<body>
+<div class="login">
+  <section class="hero">
+    <h1>Edu<span>Spark</span></h1>
+    <p>Scheduling, student records, fees and progress for your coaching center, in one place.</p>
+  </section>
+  <section class="panel">
+    <h2>Log in</h2>
+    <div th:replace="~{fragments :: alerts}"></div>
+    <form th:action="@{/login}" method="post">
+      <label>Email</label><input type="email" name="email" required autofocus>
+      <label style="margin-top:12px">Password</label><input type="password" name="password" required>
+      <button class="btn amber" style="margin-top:18px;width:100%">Log in</button>
+    </form>
+  </section>
+</div>
+</body>
+</html>

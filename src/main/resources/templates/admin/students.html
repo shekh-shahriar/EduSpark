@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Students')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav('ADMIN')}"></nav>
+<main>
+  <div th:replace="~{fragments :: alerts}"></div>
+  <h1>Students</h1>
+  <div class="card">
+    <h2>Add student</h2>
+    <form th:action="@{/admin/students}" method="post" class="form-grid">
+      <div><label>Full name</label><input name="name" required></div>
+      <div><label>Email (login)</label><input type="email" name="email" required></div>
+      <div><label>Password</label><input name="password" required></div>
+      <div><label>Phone</label><input name="phone"></div>
+      <div><label>Guardian name</label><input name="guardianName"></div>
+      <div><label>Guardian phone</label><input name="guardianPhone"></div>
+      <div><label>Address</label><input name="address"></div>
+      <div><label>Batch</label>
+        <select name="batchId"><option value="">No batch yet</option>
+          <option th:each="b : ${batches}" th:value="${b.id}" th:text="${b.name} + ' (' + ${b.enrolled} + '/' + ${b.capacity} + ')'"></option>
+        </select></div>
+      <div><button class="btn amber">Add student</button></div>
+    </form>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>All students</h2><input style="max-width:240px" placeholder="Search..." data-filter="#stuTable"></div>
+    <div class="table-wrap"><table id="stuTable">
+      <thead><tr><th>Roll</th><th>Name</th><th>Contact</th><th>Guardian</th><th>Batch</th><th></th></tr></thead>
+      <tbody>
+        <tr th:each="s : ${students}">
+          <td th:text="${s.rollNo}">ES-0001</td>
+          <td><b th:text="${s.name}">Name</b><br><span class="muted" th:text="${s.email}"></span></td>
+          <td th:text="${s.phone}">017</td>
+          <td><span th:text="${s.guardianName}"></span><br><span class="muted" th:text="${s.guardianPhone}"></span></td>
+          <td>
+            <form class="inline" th:action="@{/admin/students/{id}/batch(id=${s.id})}" method="post">
+              <select name="batchId" style="width:auto">
+                <option value="">None</option>
+                <option th:each="b : ${batches}" th:value="${b.id}" th:text="${b.name}" th:selected="${s.batch != null and s.batch.id == b.id}"></option>
+              </select>
+              <button class="btn sm">Save</button>
+            </form>
+          </td>
+          <td><form class="inline" th:action="@{/admin/students/{id}/delete(id=${s.id})}" method="post"><button class="btn danger sm" data-confirm="Delete this student and all their records?">Delete</button></form></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+</main>
+</body>
+</html>

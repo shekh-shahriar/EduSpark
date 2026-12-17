@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Notices')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav('ADMIN')}"></nav>
+<main>
+  <div th:replace="~{fragments :: alerts}"></div>
+  <h1>Notices</h1>
+  <div class="card">
+    <h2>Post a notice</h2>
+    <form th:action="@{/admin/notices}" method="post">
+      <label>Title</label><input name="title" required>
+      <label style="margin-top:10px">Message</label><textarea name="message" rows="3"></textarea>
+      <button class="btn amber" style="margin-top:12px">Post notice</button>
+    </form>
+  </div>
+  <div class="card"><h2>Posted notices</h2>
+    <div th:each="n : ${notices}" style="display:flex;justify-content:space-between;gap:14px;margin-bottom:12px">
+      <div><b th:text="${n.title}">Title</b> <span class="muted" th:text="${#temporals.format(n.postedOn,'dd MMM yyyy')}"></span><br><span th:text="${n.message}"></span></div>
+      <form class="inline" th:action="@{/admin/notices/{id}/delete(id=${n.id})}" method="post"><button class="btn danger sm" data-confirm="Delete this notice?">Delete</button></form>
+    </div>
+    <p class="muted" th:if="${#lists.isEmpty(notices)}">No notices yet.</p>
+  </div>
+</main>
+</body>
+</html>

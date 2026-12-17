@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Set up')}"></head>
+<body>
+<div class="login">
+  <section class="hero">
+    <h1>Edu<span>Spark</span></h1>
+    <p>Welcome. Create the owner (admin) account to start using your coaching center system.</p>
+  </section>
+  <section class="panel">
+    <h2>Create admin account</h2>
+    <div th:replace="~{fragments :: alerts}"></div>
+    <form th:action="@{/setup}" method="post">
+      <label>Full name</label><input name="name" required autofocus>
+      <label style="margin-top:10px">Email (used to log in)</label><input type="email" name="email" required>
+      <label style="margin-top:10px">Phone</label><input name="phone">
+      <label style="margin-top:10px">Password (min 6 characters)</label><input type="password" name="password" minlength="6" required>
+      <label style="margin-top:10px">Confirm password</label><input type="password" name="confirm" minlength="6" required>
+      <button class="btn amber" style="margin-top:18px;width:100%">Create account</button>
+    </form>
+  </section>
+</div>
+</body>
+</html>

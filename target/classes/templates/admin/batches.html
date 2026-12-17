@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Batches')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav('ADMIN')}"></nav>
+<main>
+  <div th:replace="~{fragments :: alerts}"></div>
+  <h1>Batches</h1>
+  <div class="card">
+    <h2>Create batch</h2>
+    <form th:action="@{/admin/batches}" method="post" class="form-grid">
+      <div><label>Batch name</label><input name="name" required></div>
+      <div><label>Course</label><select name="courseId" required><option th:each="c : ${courses}" th:value="${c.id}" th:text="${c.title}"></option></select></div>
+      <div><label>Tutor</label><select name="tutorId"><option value="">Assign later</option><option th:each="t : ${tutors}" th:value="${t.id}" th:text="${t.name} + ' (' + ${t.subject} + ')'"></option></select></div>
+      <div><label>Capacity</label><input type="number" name="capacity" min="1" value="30" required></div>
+      <div><button class="btn amber">Create batch</button></div>
+    </form>
+  </div>
+  <div class="card"><h2>All batches</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Batch</th><th>Course</th><th>Tutor</th><th>Seats</th><th></th></tr></thead>
+      <tbody>
+        <tr th:each="b : ${batches}">
+          <td><b th:text="${b.name}">Batch</b></td>
+          <td th:text="${b.course != null} ? ${b.course.title} : '-'"></td>
+          <td th:text="${b.tutor != null} ? ${b.tutor.name} : '-'"></td>
+          <td style="min-width:150px"><span th:text="${b.enrolled} + ' / ' + ${b.capacity}"></span>
+            <div class="bar" th:classappend="${b.full} ? 'full'"><span th:style="'width:' + ${b.capacity == 0 ? 0 : b.enrolled * 100 / b.capacity} + '%'"></span></div></td>
+          <td><form class="inline" th:action="@{/admin/batches/{id}/delete(id=${b.id})}" method="post"><button class="btn danger sm" data-confirm="Delete this batch? Its routine, attendance and results will be removed.">Delete</button></form></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+</main>
+</body>
+</html>
