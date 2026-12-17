@@ -7,7 +7,7 @@ import java.time.LocalDate;
 @Table(name = "exam_results")
 public class Result implements Reportable {
 
-    // [OOP: static final constants]
+   
     public static final double GRADE_A_PLUS = 80;
     public static final double GRADE_A = 70;
     public static final double GRADE_B = 60;
@@ -40,7 +40,9 @@ public class Result implements Reportable {
         this.feedback = feedback;
     }
 
-    public double getPercentage() { return totalMarks == 0 ? 0 : marks * 100.0 / totalMarks; }
+    public double getPercentage() {
+        return totalMarks == 0 ? 0 : marks * 100.0 / totalMarks; 
+    }
 
     public String getGrade() {
         double p = getPercentage();
@@ -51,11 +53,21 @@ public class Result implements Reportable {
         return "F";
     }
 
-    public Long getId() { return id; }
-    public Student getStudent() { return student; }
-    public Batch getBatch() { return batch; }
-    public String getExamName() { return examName; }
-    public double getMarks() { return marks; }
+    public Long getId() {
+        return id;
+    }
+    public Student getStudent() {
+        return student;
+    }
+    public Batch getBatch() { 
+        return batch;
+    }
+    public String getExamName() { 
+        return examName;
+    }
+    public double getMarks() {
+        return marks;
+    }
 
     /** [OOP: Encapsulation] marks can never be negative or above total. */
     public void setMarks(double marks) {
@@ -63,10 +75,20 @@ public class Result implements Reportable {
         this.marks = marks;
     }
 
-    public double getTotalMarks() { return totalMarks; }
-    public String getFeedback() { return feedback; }
-    public void setFeedback(String feedback) { this.feedback = feedback; }
-    public LocalDate getExamDate() { return examDate; }
+    public double getTotalMarks() {
+        return totalMarks; 
+    }
+    public String getFeedback() {
+        return feedback;
+    }
+    public void setFeedback(String feedback) {
+        this.feedback = feedback;
+    }
+    public LocalDate getExamDate() {
+        return examDate;
+    }
 
-    @Override public String generateSummary() { return student.getName() + ": " + examName + " " + marks + "/" + totalMarks + " (" + getGrade() + ")"; }
+    @Override public String generateSummary() {
+        return student.getName() + ": " + examName + " " + marks + "/" + totalMarks + " (" + getGrade() + ")"; 
+    }
 }
