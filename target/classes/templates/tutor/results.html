@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Marks and feedback')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav('TUTOR')}"></nav>
+<main>
+  <div th:replace="~{fragments :: alerts}"></div>
+  <h1>Marks and feedback</h1>
+  <p class="muted" th:if="${selected == null}">No batch is assigned to you yet.</p>
+  <th:block th:if="${selected != null}">
+    <div class="card">
+      <form th:action="@{/tutor/results}" method="get" class="form-grid">
+        <div><label>Batch</label><select name="batchId"><option th:each="b : ${batches}" th:value="${b.id}" th:text="${b.name}" th:selected="${b.id == selected.id}"></option></select></div>
+        <div><button class="btn">Load</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Enter exam marks</h2>
+      <form th:action="@{/tutor/results}" method="post">
+        <input type="hidden" name="batchId" th:value="${selected.id}">
+        <div class="form-grid" style="margin-bottom:14px">
+          <div><label>Exam name</label><input name="examName" required placeholder="e.g. Model Test 2"></div>
+          <div><label>Total marks</label><input type="number" name="totalMarks" min="1" step="0.5" value="100" required></div>
+        </div>
+        <table>
+          <thead><tr><th>Student</th><th style="width:130px">Marks</th><th>Feedback</th></tr></thead>
+          <tbody><tr th:each="s : ${selected.students}">
+            <td th:text="${s.name}"></td>
+            <td><input type="number" min="0" step="0.5" th:name="'marks_' + ${s.id}" placeholder="blank = absent"></td>
+            <td><input th:name="'feedback_' + ${s.id}"></td>
+          </tr></tbody>
+        </table>
+        <button class="btn amber" style="margin-top:14px">Save results</button>
+      </form>
+    </div>
+    <div class="card"><h2>Previous results</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Exam</th><th>Student</th><th>Marks</th><th>Grade</th><th>Feedback</th></tr></thead>
+        <tbody><tr th:each="r : ${results}">
+          <td th:text="${#temporals.format(r.examDate,'dd MMM yy')}"></td><td th:text="${r.examName}"></td><td th:text="${r.student.name}"></td>
+          <td th:text="${r.marks} + ' / ' + ${r.totalMarks}"></td><td><span class="pill" th:text="${r.grade}"></span></td><td th:text="${r.feedback}"></td>
+        </tr></tbody>
+      </table></div>
+    </div>
+  </th:block>
+</main>
+</body>
+</html>
