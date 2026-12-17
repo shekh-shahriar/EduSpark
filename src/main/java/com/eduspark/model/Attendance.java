@@ -22,7 +22,9 @@ public class Attendance {
     @Enumerated(EnumType.STRING)
     private AttendanceStatus status;
 
-    public Attendance() { }
+    public Attendance() {
+        
+    }
 
     public Attendance(Student student, Batch batch, LocalDate attendanceDate, AttendanceStatus status) {
         this.student = student;
@@ -31,10 +33,22 @@ public class Attendance {
         this.status = status;
     }
 
-    public Long getId() { return id; }
-    public Student getStudent() { return student; }
-    public Batch getBatch() { return batch; }
-    public LocalDate getAttendanceDate() { return attendanceDate; }
-    public AttendanceStatus getStatus() { return status; }
-    public void setStatus(AttendanceStatus status) { this.status = status; }
+    public Long getId() {
+        return id;
+    }
+    public Student getStudent() { 
+        return student; 
+    }
+    public Batch getBatch() { 
+        return batch;
+    }
+    public LocalDate getAttendanceDate() { 
+        return attendanceDate;
+    }
+    public AttendanceStatus getStatus() {
+        return status;
+    }
+    public void setStatus(AttendanceStatus status) {
+        this.status = status;
+    }
 }
