@@ -3,6 +3,7 @@ package com.eduspark.model;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
+
 @Entity
 @Table(name = "attendance_records")
 public class Attendance {
